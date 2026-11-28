@@ -458,6 +458,11 @@ upstream = "https://invent.kde.org/pim/libkleo.git"
 bucket = "main"
 description = "Trust a file when enough rebuilders you chose reproduced it: checks k-of-n signed attestations (guix.sigs, in-toto) against your own trust store, on Windows too."
 
+[repos.quineglobal-landing] # made 2026-11-21, forge-only; not in the manifest until now
+bucket = "main"
+github = false # as it was made; mirroring it to GitHub would publish it there
+description = "Quine Global's landing page: Vite + TypeScript, with an Open Source Apps section (Hyper, Quintodrome, Quple, Quine Linux)."
+
 [repos.bitcoin] # charter's testing ground: branches windows-trust-verifier, verify-py-windows
 bucket = "main"
 description = "Our fork of Bitcoin Core, for trying out release verification on Windows (contrib/verify-binaries-rs, verify.py without wget)."
