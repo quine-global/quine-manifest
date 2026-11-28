@@ -257,8 +257,9 @@ description = "Open source rideshare app"
 bucket = "main"
 description = "Signs in to Firefox Sync and imports your bookmarks into Chromium or Falkon"
 
-[repos.charter] # empty so far: no commits, no description
+[repos.charter]
 bucket = "main"
+description = "Project charters: goals, prior art and milestones, starting with user-chosen trust for Windows software."
 
 [repos.bazaar]
 bucket = "main"
@@ -451,6 +452,18 @@ bucket = "main"
 description = "Pull mirror of KDE's libkleo (invent.kde.org/pim/libkleo). Our changes are in quine-global/libkleo."
 github = false
 upstream = "https://invent.kde.org/pim/libkleo.git"
+
+# ── added 2026-11-28 ─────────────────────────────────────────────────────────
+[repos.quorum] # charter's M1: the project-agnostic client
+bucket = "main"
+description = "Trust a file when enough rebuilders you chose reproduced it: checks k-of-n signed attestations (guix.sigs, in-toto) against your own trust store, on Windows too."
+
+[repos.bitcoin] # charter's testing ground: branches windows-trust-verifier, verify-py-windows
+bucket = "main"
+description = "Our fork of Bitcoin Core, for trying out release verification on Windows (contrib/verify-binaries-rs, verify.py without wget)."
+forked_from = "bitcoin/bitcoin"
+import = "code" # a large history; no issues or releases of ours on GitHub
+actions = false # carries upstream's CI
 
 # ── added 2026-11-19 ─────────────────────────────────────────────────────────
 [repos.beszel] # the server monitor at monitor.in.quineglobal.com (petersweb-infra, nixos/beszel.nix)
