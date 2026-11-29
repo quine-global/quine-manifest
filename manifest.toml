@@ -470,6 +470,10 @@ forked_from = "bitcoin/bitcoin"
 import = "code" # a large history; no issues or releases of ours on GitHub
 actions = false # carries upstream's CI
 
+[repos.attestations] # charter's M5: the feed rebuilders publish to
+bucket = "main"
+description = "Rebuilders' signed attestations and transparency logs for our projects (Hyper, quorum), as quorum reads them."
+
 # ── added 2026-11-19 ─────────────────────────────────────────────────────────
 [repos.beszel] # the server monitor at monitor.in.quineglobal.com (petersweb-infra, nixos/beszel.nix)
 bucket = "main"
@@ -498,7 +502,3 @@ actions = false # carries upstream's CI: its tag pushes queued hundreds of jobs 
 [repos.nix-overlay] # petersweb-infra's nixos/flake.nix takes it from GitHub
 bucket = "main"
 description = "Quine's additions to nixpkgs, as an overlay: only what nixpkgs lacks, each written so it could go upstream."
-
-[repos.attestations] # charter's M5: the feed rebuilders publish to
-bucket = "main"
-description = "Rebuilders' signed attestations and transparency logs for our projects (Hyper, quorum), as quorum reads them."
