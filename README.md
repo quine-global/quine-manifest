@@ -81,8 +81,9 @@ workflows, which the upstream tags it pushes would set off. It pushes with
   itself, and its tags), `thommorais` (thommorais/pocketbase `sync`) and
   `felix` (felix-schindler/pocketbase `master`), merges all three into
   `quine`, and rebuilds the committed admin UI (`ui/dist`) when its source
-  changed. A conflict fails the run with nothing pushed: merge by hand in a
-  clone, push `quine`, and the next run carries on.
+  changed. Conflicts in `ui/dist` alone keep ours and rebuild it; any other
+  conflict fails the run with nothing pushed: merge by hand in a clone, push
+  `quine`, and the next run carries on.
 
 ## What it won't do
 

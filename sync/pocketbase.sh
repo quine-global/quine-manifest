@@ -11,7 +11,8 @@
 #              for superusers
 #
 # A merge that conflicts stops here, with nothing pushed: resolve it by hand
-# in a clone, push `quine`, and the next run carries on.
+# in a clone, push `quine`, and the next run carries on. Conflicts in ui/dist
+# alone don't stop it: that's rebuilt anyway.
 #
 # FORK_URL: where to push (default: the forge over HTTPS with
 # $FORGEJO_TOKEN). DRY_RUN=1: do everything but push.
@@ -40,16 +41,31 @@ git fetch -q --no-tags felix master
 git checkout -q -B quine fork/quine
 before=$(git rev-parse HEAD)
 
+rebuild_ui=
 for ref in upstream/master thommorais/sync felix/master; do
   if ! git merge -q --no-edit -m "Merge $ref" "$ref"; then
-    git merge --abort || true
-    echo "::error::$ref conflicts with quine: merge it by hand, push quine, and the next run carries on" >&2
-    exit 1
+    # ui/dist is build output, with hashed file names, so every branch that
+    # rebuilds it conflicts with ours. Conflicts there alone: keep ours and
+    # rebuild it from the merged source below.
+    conflicts=$(git diff --name-only --diff-filter=U)
+    if [ -n "$conflicts" ] && ! grep -qv '^ui/dist/' <<<"$conflicts"; then
+      echo "$ref: conflicts in ui/dist only; keeping ours, rebuilt below"
+      rm -rf ui/dist
+      git checkout HEAD -- ui/dist
+      git add -A ui/dist
+      git commit -q --no-edit
+      rebuild_ui=1
+    else
+      git merge --abort || true
+      echo "::error::$ref conflicts with quine: merge it by hand, push quine, and the next run carries on" >&2
+      printf '%s\n' "$conflicts" >&2
+      exit 1
+    fi
   fi
 done
 
 # The committed admin UI, rebuilt when its source changed in these merges.
-if ! git diff --quiet "$before" HEAD -- ui/src ui/package.json ui/package-lock.json ui/index.html ui/vite.config.js 2>/dev/null; then
+if [ -n "$rebuild_ui" ] || ! git diff --quiet "$before" HEAD -- ui/src ui/package.json ui/package-lock.json ui/index.html ui/vite.config.js 2>/dev/null; then
   echo "ui/ changed: rebuilding ui/dist"
   (cd ui && npm ci --no-audit --no-fund --loglevel=error && npm run build)
   rm -rf ui/node_modules
