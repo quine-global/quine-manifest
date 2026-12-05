@@ -169,6 +169,11 @@ bucket = "main"
 description = "Mirror of ncdu, which is written in both C and Zig — compare zig and master branches"
 upstream = "https://code.blicky.net/yorhel/ncdu.git" # pull-mirrored, then pushed to GitHub
 
+[repos.pv]
+bucket = "main"
+description = "Mirror of pv (Pipe Viewer), Andrew Wood's tool for watching data move through a pipe. Upstream: codeberg.org/ivarch/pv"
+upstream = "https://codeberg.org/ivarch/pv.git" # pull-mirrored, then pushed to GitHub
+
 [repos.webdriverio]
 bucket = "main"
 description = "Next-gen browser and mobile automation test framework for Node.js"
