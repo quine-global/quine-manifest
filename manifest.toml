@@ -60,7 +60,8 @@ mirror_token_file = "~/.config/forgejo/github-mirror-token-boneyard" # expires 2
 #             runners we don't have), left alone for everything else.
 #   forked_from = "owner/repo" (GitHub) or a URL: Forgejo's description says
 #             "(Forked from …)". GitHub descriptions of Forgejo-primary repos
-#             always say "(Mirror of <Forgejo URL>)" instead.
+#             always say "(Mirror of <Forgejo URL>)" instead, or for an
+#             `upstream` mirror "(Mirror of <upstream URL>)".
 #   upstream = "<url>"  third-party source: Forgejo pull-mirrors it and push-mirrors on to GitHub
 #   description = "…"  the repo's description on both hosts (before the
 #             Forked from / Mirror of note). Unset: keep whatever the hosts
@@ -166,12 +167,12 @@ forked_from = "gerhardberger/electron-drag-click"
 
 [repos.ncdu]
 bucket = "main"
-description = "Mirror of ncdu, which is written in both C and Zig — compare zig and master branches"
+description = "ncdu, which is written in both C and Zig — compare zig and master branches"
 upstream = "https://code.blicky.net/yorhel/ncdu.git" # pull-mirrored, then pushed to GitHub
 
 [repos.pv]
 bucket = "main"
-description = "Mirror of pv (Pipe Viewer), Andrew Wood's tool for watching data move through a pipe. Upstream: codeberg.org/ivarch/pv"
+description = "pv (Pipe Viewer): watch data move through a pipe"
 upstream = "https://codeberg.org/ivarch/pv.git" # pull-mirrored, then pushed to GitHub
 
 [repos.webdriverio]

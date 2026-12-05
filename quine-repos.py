@@ -257,7 +257,11 @@ def plan_repo(name, spec, world, fj, cfg):
     src = spec.get("forked_from")
     fj_note = ("forked from", src if "://" in src else f"https://github.com/{src}") if src else None
     # GitHub is public: point at the forge's public view, not its tailnet address.
-    gh_note = ("mirror of", f"{cfg['public_url'].rstrip('/')}/{fj_org}/{name}.git") if primary == "forgejo" else None
+    # An upstream mirror points at the upstream instead: that's the source.
+    if upstream:
+        gh_note = ("mirror of", upstream.removesuffix(".git"))
+    else:
+        gh_note = ("mirror of", f"{cfg['public_url'].rstrip('/')}/{fj_org}/{name}.git") if primary == "forgejo" else None
     # The text before the note should match on both hosts: the manifest's
     # `description` if it has one, else an empty side borrows the other's.
     desc = spec.get("description")
