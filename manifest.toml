@@ -247,6 +247,14 @@ description = "Finds failing USB ports: lsusb, sysfs hub ports and kernel faults
 bucket = "main"
 description = "Flutter app for browsing DNF packages and trying them with transient installs"
 
+[repos.quine-update]
+bucket = "main"
+description = "Quine Linux's System Update, update bar status and rollback, as one RPM"
+
+[repos.quine-shutdown-screen]
+bucket = "main"
+description = "Quine Linux's shutdown screen: dims the screen with a spinner while shutting down, restarting or logging out"
+
 [repos.ktoolbox]
 bucket = "main"
 description = "A minimal Flutter GUI for managing Toolbox containers on KDE"
