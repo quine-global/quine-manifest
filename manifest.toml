@@ -255,6 +255,16 @@ description = "Quine Linux's System Update, update bar status and rollback, as o
 bucket = "main"
 description = "Quine Linux's shutdown screen: dims the screen with a spinner while shutting down, restarting or logging out"
 
+[repos.guacamole-bootc] # petersweb-infra's zeus VM 106 runs it
+bucket = "main"
+description = "The Guacamole VM's image: Apache Guacamole (remote desktops in the browser) on a CentOS Stream 10 bootc image"
+github = false
+
+[repos.guacamole-kiosk]
+bucket = "main"
+description = "A Guacamole kiosk as a Fedora bootc image: Chromium full screen under cage, at the Guacamole server"
+github = false
+
 [repos.ktoolbox]
 bucket = "main"
 description = "A minimal Flutter GUI for managing Toolbox containers on KDE"
