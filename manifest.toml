@@ -435,9 +435,10 @@ github = false
 forked_from = "https://invent.kde.org/plasma/plasma-desktop"
 
 # Moved here from quine-global-labs (2026-11-13), not listed until then.
+# main is upstream's latest release plus our commits (forgejo/UPSTREAM).
 [repos.dependabot-core]
 bucket = "main"
-description = "Dependabot on the forge: a fork of dependabot/dependabot-core with a Forgejo runner (forgejo/)"
+description = "Our fork of Dependabot with Forgejo/Gitea support: a pull request provider for them, and a runner (forgejo/) that runs Dependabot on our forge. main is upstream's latest release plus our commits."
 github = false
 forked_from = "dependabot/dependabot-core"
 
