@@ -545,7 +545,7 @@ description = "Quine's additions to nixpkgs, as an overlay: only what nixpkgs la
 # ── added 2026-12-08 ─────────────────────────────────────────────────────────
 [repos.remmina] # hardware-decoded video from macOS Screen Sharing (tools/apple-rfb-probe)
 bucket = "main"
-description = "Our fork of Remmina: support for macOS Screen Sharing's own encodings, toward hardware-decoded video (tools/apple-rfb-probe). quine-v<version> branches are upstream releases plus our commits."
+description = "Our fork of Remmina: support for macOS Screen Sharing's own encodings (tools/apple-rfb-probe). quine (the default branch) follows upstream development plus our commits; quine-v<version> branches are upstream releases plus our commits."
 forked_from = "https://gitlab.com/Remmina/Remmina"
 actions = false # carries upstream's CI
 
