@@ -419,9 +419,11 @@ github = false
 upstream = "https://invent.kde.org/plasma/plasma-workspace-wallpapers.git"
 
 # KDE's plasma-desktop: the mirror, and our fork of it, whose quine-v<version>
-# branches carry Quine Linux's changes (Kickoff's update bar); quine-linux
-# builds Kickoff from them. The fork's default branch, quine, holds its
-# README and the workflow that makes a branch for each new Plasma release.
+# branches carry Quine Linux's changes (Kickoff's update bar; kcm_access's
+# zoom factor spinbox taking a decimal point); quine-linux builds Kickoff,
+# and only Kickoff, from them, so the kcm_access fix doesn't ship yet. The
+# fork's default branch, quine, holds its README and the workflow that makes
+# a branch for each new Plasma release.
 [repos.mirror-kde-plasma-desktop]
 bucket = "main"
 description = "Pull mirror of invent.kde.org/plasma/plasma-desktop. Our fork with Quine Linux changes: quine-global/plasma-desktop."
@@ -430,7 +432,7 @@ upstream = "https://invent.kde.org/plasma/plasma-desktop.git"
 
 [repos.plasma-desktop]
 bucket = "main"
-description = "Fork of KDE's plasma-desktop (via mirror-kde-plasma-desktop) with Quine Linux's changes: a quine-v<version> branch per Plasma version, built by quine-linux (Kickoff's update bar)."
+description = "Fork of KDE's plasma-desktop (via mirror-kde-plasma-desktop) with Quine Linux's changes: a quine-v<version> branch per Plasma version. quine-linux builds Kickoff (its update bar) from it; also a fix for typing decimals into the Accessibility settings' zoom factor."
 github = false
 forked_from = "https://invent.kde.org/plasma/plasma-desktop"
 
