@@ -478,6 +478,20 @@ description = "Pull mirror of KDE's libkleo (invent.kde.org/pim/libkleo). Our ch
 github = false
 upstream = "https://invent.kde.org/pim/libkleo.git"
 
+# KDE's System Settings (systemsettings): the mirror, and our fork of it. No
+# Quine changes yet: the fork is upstream's master and tags, pushed from the mirror.
+[repos.mirror-kde-systemsettings]
+bucket = "main"
+description = "Pull mirror of KDE's System Settings (invent.kde.org/plasma/systemsettings). Our changes are in quine-global/systemsettings."
+github = false
+upstream = "https://invent.kde.org/plasma/systemsettings.git"
+
+[repos.systemsettings]
+bucket = "main"
+description = "Quine Linux's fork of KDE's System Settings (systemsettings), via mirror-kde-systemsettings. No changes from upstream yet."
+github = false
+forked_from = "https://invent.kde.org/plasma/systemsettings"
+
 # ── added 2026-11-28 ─────────────────────────────────────────────────────────
 [repos.quorum] # charter's M1: the project-agnostic client
 bucket = "main"
