@@ -554,3 +554,9 @@ bucket = "main"
 description = "Our fork of guacamole-server (guacd): built with FreeRDP 3 and ffmpeg, so RDP's H.264 decodes (KDE's KRdp). quine-v<version> branches are upstream releases plus our commits."
 forked_from = "apache/guacamole-server"
 actions = false # carries upstream's CI; the image is built by guacamole-bootc
+
+[repos.libvncserver] # libvncclient for guacd and Remmina: macOS Screen Sharing's own encodings
+bucket = "main"
+description = "Our fork of LibVNCServer: libvncclient support for macOS Screen Sharing's own (Standard mode) encodings, used by our guacd and Remmina. quine-v<version> branches are upstream releases plus our commits; releases are <upstream tag>-q."
+forked_from = "LibVNC/libvncserver"
+actions = false # carries upstream's CI
