@@ -480,8 +480,10 @@ description = "Pull mirror of KDE's libkleo (invent.kde.org/pim/libkleo). Our ch
 github = false
 upstream = "https://invent.kde.org/pim/libkleo.git"
 
-# KDE's System Settings (systemsettings): the mirror, and our fork of it. No
-# Quine changes yet: the fork is upstream's master and tags, pushed from the mirror.
+# KDE's System Settings (systemsettings): the mirror, and our fork of it,
+# whose quine-v<version> branches carry Quine Linux's changes (the sidebar
+# keeps two columns); quine-linux builds the app from them. No rebase
+# workflow yet: each new Plasma's branch is made by hand.
 [repos.mirror-kde-systemsettings]
 bucket = "main"
 description = "Pull mirror of KDE's System Settings (invent.kde.org/plasma/systemsettings). Our changes are in quine-global/systemsettings."
@@ -490,7 +492,7 @@ upstream = "https://invent.kde.org/plasma/systemsettings.git"
 
 [repos.systemsettings]
 bucket = "main"
-description = "Quine Linux's fork of KDE's System Settings (systemsettings), via mirror-kde-systemsettings. No changes from upstream yet."
+description = "Quine Linux's fork of KDE's System Settings (systemsettings), via mirror-kde-systemsettings: a quine-v<version> branch per Plasma version, which quine-linux builds the app from (the sidebar keeps two columns)."
 github = false
 forked_from = "https://invent.kde.org/plasma/systemsettings"
 
