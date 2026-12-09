@@ -68,6 +68,25 @@ It covers our own repos in the main bucket by default, not forks
 repo's `renovate = true` or `false` overrides that. Turning it off is only
 reported: remove the collaborator and webhook by hand.
 
+## Releasing forks
+
+A fork's branches (`quine-v<version>`, or `quine-staging-<version>` on an
+upstream branch not yet released) carry our commits; a **tag** marks a tested
+point on one, so what runs can be pinned to it. Tags follow Hyper's:
+
+| Tag | Meaning |
+|---|---|
+| `<upstream version>-q` | our release on that upstream version, e.g. `v4.0.0-q` (hyper), `1.6.0-q` (guacamole-server) |
+| `<upstream version>-q-canary.<N>` | test builds leading up to it |
+
+`<upstream version>` is the newest upstream **release** under ours, in
+upstream's own tag style (`v4.0.0`, `1.6.0`), even when we're on a branch
+heading for the next one. The tag message says what's in it beyond that
+release (an upstream staging branch at a commit, our changes). Where the
+project records its version (`package.json`, `configure.ac`), it says the
+same. Images built from a fork are tagged the same way, and their consumers
+are pinned to the tag rather than `latest`.
+
 ## Syncing forks
 
 `.forgejo/workflows/sync-forks.yml` pulls our forks' upstreams into them,
