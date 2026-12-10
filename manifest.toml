@@ -564,3 +564,13 @@ bucket = "main"
 description = "Our fork of LibVNCServer: libvncclient support for macOS Screen Sharing's own (Standard mode) encodings, used by our guacd and Remmina. quine-v<version> branches are upstream releases plus our commits; releases are <upstream tag>-q."
 forked_from = "LibVNC/libvncserver"
 actions = false # carries upstream's CI
+
+# Our fork of LXQt's qtermwidget, the terminal widget qterminal is built on;
+# made by pushing to the forge (2026-12-09), so no GitHub copy yet. Actions
+# off: it carries upstream's GitHub CI, which our runners don't run.
+[repos.qtermwidget]
+bucket = "main"
+description = "Fork of LXQt's qtermwidget (the terminal widget in qterminal): bold-glyphs-on-grid keeps bold and other faces' glyphs in their cells."
+github = false
+forked_from = "lxqt/qtermwidget"
+actions = false
