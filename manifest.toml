@@ -597,3 +597,41 @@ description = "Fork of KDE's KWin: activation-resync-on-unlock re-validates the 
 github = false
 forked_from = "https://invent.kde.org/plasma/kwin"
 actions = false
+
+# Philip's own projects and forks, moved to the forge by pushing (2026-12-09).
+# Their GitHub copies stay under philip-peterson, outside the bucket orgs.
+[repos.iphone-hfp]
+bucket = "main"
+description = "Pair an iPhone with Linux over Bluetooth's Hands-Free Profile and place or answer calls from the command line."
+github = false
+
+[repos.declarative-ci]
+bucket = "main"
+description = "One declarative CI pipeline definition, usable unchanged across Linux, macOS and Windows."
+github = false
+
+[repos.network-plan]
+bucket = "main"
+description = "Home network plan: the AP's LAN bridged to Polynet via Proxmox."
+github = false
+
+[repos.chromium-flatpak]
+bucket = "main"
+description = "Fork of Flathub's Chromium package: guard-cold-start-launch-race."
+github = false
+forked_from = "flathub/org.chromium.Chromium"
+actions = false
+
+[repos.obs-studio]
+bucket = "main"
+description = "Fork of OBS Studio: fix/camera-portal-rapid-reconnect-crash."
+github = false
+forked_from = "obsproject/obs-studio"
+actions = false
+
+[repos.gitea]
+bucket = "main"
+description = "Fork of Gitea."
+github = false
+forked_from = "go-gitea/gitea"
+actions = false
