@@ -574,3 +574,26 @@ description = "Fork of LXQt's qtermwidget (the terminal widget in qterminal): bo
 github = false
 forked_from = "lxqt/qtermwidget"
 actions = false
+
+# Forks made by pushing to the forge (2026-12-09), so no GitHub copies yet.
+# Actions off: each carries upstream's CI, which our runners don't run.
+[repos.qtbase]
+bucket = "main"
+description = "Fork of Qt's qtbase: terminal-input-hint adds Qt::ImhTerminal (Wayland text-input's \"terminal\" purpose), so input methods leave a terminal's held keys alone."
+github = false
+forked_from = "https://code.qt.io/qt/qtbase"
+actions = false
+
+[repos.konsole]
+bucket = "main"
+description = "Fork of KDE's Konsole: terminal-input-hint sets Qt::ImhTerminal (our qtbase fork's), so holding a key repeats it instead of opening the alternate-characters popup."
+github = false
+forked_from = "https://invent.kde.org/utilities/konsole"
+actions = false
+
+[repos.kwin]
+bucket = "main"
+description = "Fork of KDE's KWin: activation-resync-on-unlock re-validates the active window after the lock screen, so popups like the clock's close on the next click. (quine-linux's KWin is Fedora's, patched: see its kwin/.)"
+github = false
+forked_from = "https://invent.kde.org/plasma/kwin"
+actions = false
