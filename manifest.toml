@@ -651,6 +651,7 @@ description = "Our fork of KTailctl, a KDE GUI for Tailscale: text labels beside
 forked_from = "f-koehler/KTailctl"
 github = false # forge-only, as it was made
 private = false
+actions = false # carries upstream's CI (.github/workflows), which calls GitHub-only reusable workflows
 
 [repos.remmina-kiosk]
 bucket = "main"
