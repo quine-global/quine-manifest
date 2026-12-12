@@ -50,6 +50,9 @@ Upstream mirrors (`upstream = …`) have Forgejo Actions off unless they say
 `actions = true`: they carry upstream's own CI, which would sit "waiting"
 forever for runners we don't have.
 
+A repo on GitHub is private on the forge when it is on GitHub. A forge-only
+repo (`github = false`) can state it: `private = true|false`.
+
 ## Renovate
 
 [Renovate](https://docs.renovatebot.com/) opens dependency update PRs on the

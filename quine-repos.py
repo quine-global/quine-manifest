@@ -252,6 +252,14 @@ def plan_repo(name, spec, world, fj, cfg):
         p.step(f"Forgejo: turn Actions {'on' if want_actions else 'off'}",
                lambda: fj.must("PATCH", f"/repos/{fj_org}/{name}", {"has_actions": want_actions}))
 
+    # Visibility --------------------------------------------------------------
+    # A repo on GitHub follows GitHub's (above); `private = true|false` states
+    # it for the forge, for forge-only repos.
+    want_private = spec.get("private")  # None = leave it
+    if want_private is not None and not fj_repo.get("_new") and fj_repo.get("private") != want_private:
+        p.step(f"Forgejo: make {'private' if want_private else 'public'}",
+               lambda: fj.must("PATCH", f"/repos/{fj_org}/{name}", {"private": want_private}))
+
     # Description notes -------------------------------------------------------
     # Forgejo says where a fork came from; GitHub (when Forgejo is primary) points at Forgejo.
     src = spec.get("forked_from")
