@@ -657,3 +657,7 @@ actions = false # carries upstream's CI (.github/workflows), which calls GitHub-
 bucket = "main"
 description = "A Remmina kiosk as a Fedora bootc image: a sign-in screen (fixed account or OIDC) under cage, then Remmina locked to the kiosk's connections"
 github = false # as guacamole-kiosk
+
+[repos.pomtree]
+bucket = "main"
+description = "A Maven project's parent POMs, and where each was found; where a property or version comes from"
