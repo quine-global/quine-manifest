@@ -98,6 +98,12 @@ bucket = "main"
 description = "Quine Linux's website: what it is, and downloads of its releases from the forge"
 github = false
 
+[repos.forge-access]
+bucket = "main"
+description = "Requests for forge access, filed as issues by linux.quineglobal.com's form"
+github = false
+private = true # holds requesters' names and emails
+
 [repos.site-image] # the build-and-bump action the *.quineglobal.com sites use
 bucket = "main"
 description = "Forgejo action for our Docker-based sites: build and push the image, then open a petersweb-infra PR that bumps its pinned digest."
