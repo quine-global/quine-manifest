@@ -333,6 +333,12 @@ description = "Read-only pull mirror of github.com/rcaloras/bash-preexec. Aurora
 github = false
 upstream = "https://github.com/rcaloras/bash-preexec.git"
 
+[repos.mirror-w4-rgit]
+bucket = "main"
+description = "Read-only pull mirror of github.com/w4/rgit. quine-global/rgit merges from here."
+github = false
+upstream = "https://github.com/w4/rgit.git"
+
 [repos.mirror-coreos-fedora-coreos-config]
 bucket = "main"
 description = "Read-only pull mirror of github.com/coreos/fedora-coreos-config. Aurora's build fetches coreos-sulogin-force-generator from here."
