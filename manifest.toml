@@ -251,6 +251,10 @@ description = "Flutter app for browsing DNF packages and trying them with transi
 bucket = "main"
 description = "Quine Linux's System Update, update bar status and rollback, as one RPM"
 
+[repos.quine-skins]
+bucket = "main"
+description = "Skins: reskin Plasma with a package (window borders, taskbar, colors, wallpaper), WindowBlinds-style"
+
 [repos.quine-shutdown-screen]
 bucket = "main"
 description = "Quine Linux's shutdown screen: dims the screen with a spinner while shutting down, restarting or logging out"
