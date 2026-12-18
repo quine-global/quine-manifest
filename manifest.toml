@@ -110,12 +110,12 @@ description = "Forgejo action for our Docker-based sites: build and push the ima
 github = false
 
 # Our fork of rgit, the read-only git web frontend behind
-# git.quinefoundation.com; its deploy workflow pins the image in
-# petersweb-infra, like the websites'.
+# git.quineglobal.com; its deploy workflow pins the image in
+# petersweb-infra, like the websites'. Public on GitHub (a fork of w4/rgit)
+# since 2026-12-17.
 [repos.rgit]
 bucket = "main"
-description = "Our fork of rgit, the read-only git web frontend behind git.quinefoundation.com"
-github = false
+description = "Our fork of rgit, the read-only git web frontend behind git.quineglobal.com"
 forked_from = "w4/rgit"
 
 # The container image the forge's ubuntu-latest jobs run in: official
