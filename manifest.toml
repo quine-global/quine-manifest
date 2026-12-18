@@ -109,14 +109,15 @@ bucket = "main"
 description = "Forgejo action for our Docker-based sites: build and push the image, then open a petersweb-infra PR that bumps its pinned digest."
 github = false
 
-# Our fork of rgit, the read-only git web frontend behind
-# git.quineglobal.com; its deploy workflow pins the image in
-# petersweb-infra, like the websites'. Public on GitHub (a fork of w4/rgit)
-# since 2026-12-17.
+# Our fork of gitore (itself a fork of w4/rgit), the read-only git web
+# frontend behind git.quineglobal.com; its deploy workflow pins the image
+# in petersweb-infra, like the websites'. Public on GitHub (where it's
+# still in w4/rgit's fork network) since 2026-12-17, the day it
+# was rebased onto gitore.
 [repos.rgit]
 bucket = "main"
-description = "Our fork of rgit, the read-only git web frontend behind git.quineglobal.com"
-forked_from = "w4/rgit"
+description = "Our fork of gitore, the read-only git web frontend behind git.quineglobal.com"
+forked_from = "https://codeberg.org/kallisti5/gitore"
 
 # The container image the forge's ubuntu-latest jobs run in: official
 # node:24-bookworm plus a few tools, in place of catthehacker's image. Its
