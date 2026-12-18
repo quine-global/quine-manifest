@@ -345,6 +345,14 @@ description = "Read-only pull mirror of github.com/w4/rgit. quine-global/rgit me
 github = false
 upstream = "https://github.com/w4/rgit.git"
 
+# Named azul, not mirror-cloudflare-azul: quorum's docs/OVERRIDES.md links it
+# by this name, as the backup of the azul crates it pins from GitHub.
+[repos.azul]
+bucket = "main"
+description = "Read-only pull mirror of github.com/cloudflare/azul. quorum's backup of the azul crates it builds with."
+github = false
+upstream = "https://github.com/cloudflare/azul.git"
+
 [repos.mirror-coreos-fedora-coreos-config]
 bucket = "main"
 description = "Read-only pull mirror of github.com/coreos/fedora-coreos-config. Aurora's build fetches coreos-sulogin-force-generator from here."
