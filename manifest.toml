@@ -138,10 +138,12 @@ forked_from = "kubernetes/git-sync"
 actions = false
 
 # Our fork of pippin (AGPL-3.0), the Linux client for macOS's
-# High Performance Screen Sharing, ported to macOS on branch `macos`.
+# High Performance Screen Sharing, ported to macOS. Our work is on branch
+# `quine` (the default): upstream main with each topic branch merged in, so
+# not `quine-staging-<version>`, as upstream's next version is unknown.
 # GitHub's copy is a real GitHub fork (made 2026-12-18), so PRs to
 # jonesy827/pippin can come from it. Actions on for its own
-# .forgejo/workflows (the macOS release and Homebrew cask); having those,
+# .forgejo/workflows (the macOS release and Homebrew cask, the Flatpak); having those,
 # the forge ignores upstream's .github/workflows.
 [repos.pippin]
 bucket = "main"
