@@ -519,7 +519,6 @@ forked_from = "dependabot/dependabot-core"
 [repos.keymaker]
 bucket = "main"
 description = "Quine Linux's fork of KeyMaker: quine-v<version> branches are upstream releases plus our commits."
-github = false
 forked_from = "tobagin/keymaker"
 
 [repos.kleopatra]
@@ -713,7 +712,6 @@ actions = false
 bucket = "main"
 description = "Quine Linux's fork of Falkon: master is upstream's plus our commits; its CI builds the org.kde.falkon Flatpak for flatpak.quineglobal.com."
 forked_from = "https://invent.kde.org/network/falkon"
-github = false # forge-only, as it was made
 private = false
 actions = true # the Flatpak CI
 
