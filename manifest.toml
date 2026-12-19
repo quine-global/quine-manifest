@@ -151,6 +151,17 @@ description = "Our fork of pippin, the client for macOS's High Performance Scree
 forked_from = "jonesy827/pippin"
 actions = true
 
+# Our fork of meli, the terminal e-mail client, with a Nix flake added
+# (flake.nix: the package, a dev shell and nixfmt; nettle 3 from Nixpkgs, as
+# nettle-sys 2.x won't build against nettle 4). GitHub's copy is a real
+# GitHub fork of meli/meli (made 2026-12-18). Actions off: it carries
+# upstream's .gitea/workflows, which the forge would run.
+[repos.meli]
+bucket = "main"
+description = "Our fork of meli, the terminal e-mail client, with a Nix flake"
+forked_from = "meli/meli"
+actions = false
+
 # Public, so other repos' workflows can load it (`uses:`); it holds the
 # action and build scripts only, no secrets. (OK'd 2026-11-03.)
 [repos.app-build] # the RPM build action our in-house apps use
