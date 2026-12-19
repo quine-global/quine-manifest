@@ -140,13 +140,14 @@ actions = false
 # Our fork of pippin (AGPL-3.0), the Linux client for macOS's
 # High Performance Screen Sharing, ported to macOS on branch `macos`.
 # GitHub's copy is a real GitHub fork (made 2026-12-18), so PRs to
-# jonesy827/pippin can come from it. Actions off: it carries upstream's
-# .github/workflows/ci.yml, which would wait for runners we don't have.
+# jonesy827/pippin can come from it. Actions on for its own
+# .forgejo/workflows (the macOS release and Homebrew cask); having those,
+# the forge ignores upstream's .github/workflows.
 [repos.pippin]
 bucket = "main"
 description = "Our fork of pippin, the client for macOS's High Performance Screen Sharing, with a macOS port"
 forked_from = "jonesy827/pippin"
-actions = false
+actions = true
 
 # Public, so other repos' workflows can load it (`uses:`); it holds the
 # action and build scripts only, no secrets. (OK'd 2026-11-03.)
