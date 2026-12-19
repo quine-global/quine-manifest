@@ -247,6 +247,10 @@ description = "Flutter desktop frontend for Homebrew"
 bucket = "main"
 description = "The global browser-in-a-browser(-in-a-browser...)"
 
+[repos.quine-store]
+bucket = "main"
+description = "Quine's Chrome extension store: signed .crx files, update manifests, and the policy that lets Chrome install from here"
+
 [repos.sync-forges]
 bucket = "main"
 description = "Copies listed forge repos to gitea-canary every hour"
