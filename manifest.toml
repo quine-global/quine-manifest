@@ -243,6 +243,10 @@ description = "Quine Linux's installer: our copy of Anaconda's web UI (rhinstall
 bucket = "main"
 description = "Flutter desktop frontend for Homebrew"
 
+[repos.qglobal]
+bucket = "main"
+description = "The global browser-in-a-browser(-in-a-browser...)"
+
 [repos.sync-forges]
 bucket = "main"
 description = "Copies listed forge repos to gitea-canary every hour"
