@@ -243,6 +243,10 @@ description = "Quine Linux's installer: our copy of Anaconda's web UI (rhinstall
 bucket = "main"
 description = "Flutter desktop frontend for Homebrew"
 
+[repos.sync-forges]
+bucket = "main"
+description = "Copies listed forge repos to gitea-canary every hour"
+
 [repos.quine-manifest] # this repo
 bucket = "main"
 description = "Where every Quine repo lives, on GitHub and the forge, and a script that makes both match"
