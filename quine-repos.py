@@ -5,7 +5,8 @@
     python3.14 quine-repos.py --apply            # carry out the plan
     python3.14 quine-repos.py --apply ncdu ava   # only these repos
 
-Credentials: the Forgejo admin token in $FORGEJO_TOKEN or ~/.config/forgejo/token;
+Credentials: the Forgejo admin token in $FORGEJO_TOKEN or ~/.config/forgejo/token,
+or else fj's login (`fj auth token`, a patched fj: forgejo-cli branch auth-token);
 GitHub admin calls go through the `gh` CLI's login; push mirrors use each
 bucket's mirror_token_file. Never deletes a repository.
 """
@@ -123,6 +124,15 @@ def same_url(a, b):
 
 def gh_url(org, name):
     return f"https://github.com/{org}/{name}.git"
+
+
+def fj_token(url):
+    """fj's token for the forge, refreshed if it's an expired OAuth one; None without fj or a login."""
+    try:
+        r = subprocess.run(["fj", "-H", url, "auth", "token"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
 
 
 def read_token(path):
@@ -470,9 +480,10 @@ def main():
     if unknown:
         sys.exit(f"not in manifest: {', '.join(unknown)}")
 
-    token = os.environ.get("FORGEJO_TOKEN") or read_token("~/.config/forgejo/token")
+    token = os.environ.get("FORGEJO_TOKEN") or read_token("~/.config/forgejo/token") \
+        or fj_token(manifest["forgejo_url"])
     if not token:
-        sys.exit("no Forgejo token ($FORGEJO_TOKEN or ~/.config/forgejo/token)")
+        sys.exit("no Forgejo token ($FORGEJO_TOKEN, ~/.config/forgejo/token or `fj auth token`)")
     fj = Forgejo(manifest["forgejo_url"], token)
     world = World(manifest, fj)
 
