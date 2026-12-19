@@ -31,17 +31,25 @@ that changes the manifest shows the plan; run "Apply manifest" by hand to apply
 it. Its secrets, on this repo: `QUINE_REPOS_FORGEJO_TOKEN` (a Forgejo token of
 an owner of every bucket org, with write:repository and write:organization),
 `QUINE_REPOS_GH_TOKEN` (a classic GitHub token with `repo` and `read:org`, since
-it spans orgs), and `MIRROR_TOKEN_MAIN` and
-`MIRROR_TOKEN_BONEYARD` (the buckets' mirror tokens, below).
+it spans orgs; it adds the push mirrors' deploy keys), and `MIRROR_TOKEN_MAIN`
+and `MIRROR_TOKEN_BONEYARD` (the buckets' mirror tokens, below).
 
 **Run by hand:**
 
-- Forgejo admin token: `$FORGEJO_TOKEN` or `~/.config/forgejo/token`.
-- GitHub admin actions (transfer, archive) and imports: your `gh` login.
-- Push mirrors: each bucket's `mirror_token_file`, a GitHub fine-grained token
-  whose resource owner is that bucket's GitHub org (Contents + Workflows
-  read/write). Fine-grained tokens cover one org, so each bucket needs its own.
-  The `main` token expires 2027-10-12.
+- Forgejo admin token: `$FORGEJO_TOKEN` or `~/.config/forgejo/token`, or
+  else a logged-in `fj` (`fj auth token`, our forgejo-cli fork's branch
+  `auth-token`).
+- GitHub admin actions (transfer, archive, deploy keys) and imports: your `gh`
+  login.
+- Push mirrors: SSH, each with its own key, which Forgejo generates; `--apply`
+  adds it to the GitHub repo as a write deploy key (titled "Forgejo push mirror
+  (…)"), so nothing expires. A token (HTTPS) push mirror is replaced: the SSH one
+  is added and synced first, then the old one is removed. Removing a mirror by
+  hand leaves its deploy key on GitHub; delete that too.
+- Private pull mirrors (`primary = "github"`): each bucket's
+  `mirror_token_file`, a GitHub fine-grained token whose resource owner is that
+  bucket's GitHub org (Contents read). Fine-grained tokens cover one org, so
+  each bucket needs its own. The `main` token expires 2027-10-12.
 
 Every repo in a bucket org (on either host) must be listed in `manifest.toml`;
 the script exits with an error before doing anything if it finds one that isn't.

@@ -162,6 +162,16 @@ description = "Our fork of meli, the terminal e-mail client, with a Nix flake"
 forked_from = "meli/meli"
 actions = false
 
+# Our fork of forgejo-cli (fj), with `fj auth token` (branch auth-token):
+# print fj's token, refreshing an expired OAuth one, so scripts (quine-repos.py)
+# share fj's login. Upstream is on Codeberg only, so GitHub's copy is a plain
+# repo. Actions off: it carries upstream's .forgejo/workflows.
+[repos.forgejo-cli]
+bucket = "main"
+description = "Our fork of forgejo-cli (fj), with `fj auth token`"
+forked_from = "https://codeberg.org/forgejo-contrib/forgejo-cli"
+actions = false
+
 # Public, so other repos' workflows can load it (`uses:`); it holds the
 # action and build scripts only, no secrets. (OK'd 2026-11-03.)
 [repos.app-build] # the RPM build action our in-house apps use

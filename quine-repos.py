@@ -7,8 +7,8 @@
 
 Credentials: the Forgejo admin token in $FORGEJO_TOKEN or ~/.config/forgejo/token,
 or else fj's login (`fj auth token`, a patched fj: forgejo-cli branch auth-token);
-GitHub admin calls go through the `gh` CLI's login; push mirrors use each
-bucket's mirror_token_file. Never deletes a repository.
+GitHub admin calls go through the `gh` CLI's login; push mirrors authenticate with
+their own SSH key (made by Forgejo), added through `gh` as a write deploy key. Never deletes a repository.
 """
 import argparse, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
@@ -69,10 +69,11 @@ class Forgejo:
     def push_mirrors(self, owner, name):
         return self.must("GET", f"/repos/{owner}/{name}/push_mirrors") or []
 
-    def sync_push_mirror(self, owner, name, url):
-        """Trigger a push-mirror sync and wait for its result."""
+    def sync_push_mirror(self, owner, name, url, remote_name=None):
+        """Trigger a push-mirror sync and wait for its result (of the mirror named remote_name, if given)."""
         def current():
-            return next(m for m in self.push_mirrors(owner, name) if same_url(m["remote_address"], url))
+            return next(m for m in self.push_mirrors(owner, name) if same_url(m["remote_address"], url)
+                        and remote_name in (None, m["remote_name"]))
         before = current().get("last_update")
         self.must("POST", f"/repos/{owner}/{name}/push_mirrors-sync")
         for _ in range(40):
@@ -298,21 +299,27 @@ def plan_repo(name, spec, world, fj, cfg):
     if on_github and primary == "forgejo":
         mirrors = [] if fj_repo.get("_new") or (fj_repo["mirror"] and not upstream) else \
             fj.push_mirrors(fj_repo["owner"]["login"], name)
-        keep = [m for m in mirrors if same_url(m["remote_address"], want_url)]
+        # Each push mirror authenticates with its own SSH key (Forgejo makes it), a
+        # write deploy key on the GitHub repo. Token (HTTPS) mirrors are replaced:
+        # the SSH one is added first, so a failure leaves the old one working.
+        keep = [m for m in mirrors if same_url(m["remote_address"], want_url) and m.get("public_key")]
         stale = [m for m in mirrors if "github.com" in m["remote_address"] and m not in keep]
         if archived and keep and not gh_repo["archived"]:
             p.step("Forgejo: final push-mirror sync before archiving",
-                   lambda: fj.sync_push_mirror(fj_org, name, want_url))
+                   lambda: fj.sync_push_mirror(fj_org, name, want_url, keep[0]["remote_name"]))
+        if not archived and (upstream or not fj_repo["mirror"]):
+            if not keep:
+                p.step(f"Forgejo: add SSH push mirror → {gh_ssh_url(gh_org, name)} (sync on commit + every {cfg['interval']}), "
+                       "GitHub: its key as a write deploy key, and sync",
+                       lambda: add_push_mirror(fj, fj_org, name, cfg["interval"], gh_org))
+            elif not gh_repo["archived"]:
+                for m in keep:
+                    if not has_deploy_key(gh_org, name, m["public_key"]):
+                        p.step(f"GitHub: add push mirror {m['remote_name']}'s key as a write deploy key",
+                               lambda m=m: add_deploy_key(gh_org, name, fj_org, m))
         for m in stale + (keep if archived else []):
-            p.step(f"Forgejo: remove push mirror → {m['remote_address']}",
+            p.step(f"Forgejo: remove {'SSH' if m.get('public_key') else 'token'} push mirror → {m['remote_address']}",
                    lambda m=m: fj.must("DELETE", f"/repos/{fj_org}/{name}/push_mirrors/{m['remote_name']}"))
-        if not archived and not keep and (upstream or not fj_repo["mirror"]):
-            token_file = bucket.get("mirror_token_file")
-            if not token_file or not read_token(token_file):
-                p.note(f"no GitHub mirror token for bucket {spec['bucket']} ({token_file or 'mirror_token_file unset'}); can't add push mirror")
-            else:
-                p.step(f"Forgejo: add push mirror → {want_url} (sync on commit + every {cfg['interval']}) and sync",
-                       lambda: add_push_mirror(fj, fj_org, name, want_url, read_token(token_file), cfg["interval"], gh_org))
 
     # Renovate -----------------------------------------------------------------
     plan_renovate(p, name, spec, fj_org, fj_repo, archived, fj, cfg)
@@ -454,12 +461,36 @@ def check_github_not_ahead(fj, org, name, gh_org):
             f"overwrite them. Pull them into Forgejo first (fetch from GitHub, push to Forgejo), then re-run")
 
 
-def add_push_mirror(fj, org, name, url, token, interval, gh_org):
+def gh_ssh_url(gh_org, name):
+    return f"git@github.com:{gh_org}/{name}.git"
+
+
+def key_material(public_key):
+    """"ssh-ed25519 AAAA…", without the comment."""
+    return " ".join(public_key.split()[:2])
+
+
+def has_deploy_key(gh_org, name, public_key):
+    p = gh("--paginate", f"repos/{gh_org}/{name}/keys", "--jq", ".[] | select(.read_only | not) | .key")
+    return key_material(public_key) in {key_material(k) for k in p.stdout.splitlines() if k.strip()}
+
+
+def add_deploy_key(gh_org, name, fj_org, m):
+    gh("-X", "POST", f"repos/{gh_org}/{name}/keys", "-f", f"title=Forgejo push mirror ({fj_org}/{name} {m['remote_name']})",
+       "-f", f"key={key_material(m['public_key'])}", "-F", "read_only=false")
+
+
+def add_push_mirror(fj, org, name, interval, gh_org):
     check_github_not_ahead(fj, org, name, gh_org)
-    fj.must("POST", f"/repos/{org}/{name}/push_mirrors", {
-        "remote_address": url, "remote_username": "oauth2", "remote_password": token,
-        "interval": interval, "sync_on_commit": True})
-    fj.sync_push_mirror(org, name, url)
+    url = gh_ssh_url(gh_org, name)
+    m = fj.must("POST", f"/repos/{org}/{name}/push_mirrors", {
+        "remote_address": url, "use_ssh": True, "interval": interval, "sync_on_commit": True})
+    try:
+        add_deploy_key(gh_org, name, org, m)
+    except Exception:  # a mirror GitHub won't take pushes from is no use: drop it, keep any old one
+        fj.call("DELETE", f"/repos/{org}/{name}/push_mirrors/{m['remote_name']}")
+        raise
+    fj.sync_push_mirror(org, name, url, m["remote_name"])
 
 
 # ── main ─────────────────────────────────────────────────────────────────────
