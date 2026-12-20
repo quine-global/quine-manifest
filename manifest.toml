@@ -164,9 +164,9 @@ actions = false
 
 # Our fork of rpm-ostree, whose cached-update check (`rpm-ostree upgrade
 # --check`, Discover) misses new images on machines with layered packages
-# (coreos/rpm-ostree#4891). Branch `quine`: our commits on the release Fedora
-# ships (v2026.3), which quine-linux's rpm-ostree/build.sh builds into the
-# image; `main`: the same on upstream main, for PRs to coreos/rpm-ostree.
+# (coreos/rpm-ostree#4891). Our commits are on `main`, on upstream main (so
+# PRs to coreos/rpm-ostree can come from it); quine-linux's rpm-ostree/build.sh
+# applies those upstream lacks to the release Fedora ships.
 # GitHub's copy is a real GitHub fork (made 2026-12-19). Actions off: it
 # carries upstream's .github/workflows, which the forge would run.
 [repos.rpm-ostree]
