@@ -10,7 +10,7 @@ or else fj's login (`fj auth token`, a patched fj: forgejo-cli branch auth-token
 GitHub admin calls go through the `gh` CLI's login; push mirrors authenticate with
 their own SSH key (made by Forgejo), added through `gh` as a write deploy key. Never deletes a repository.
 """
-import argparse, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import argparse, json, os, re, subprocess, sys, threading, time, urllib.error, urllib.request
 
 try:
     import tomllib
@@ -468,7 +468,33 @@ def import_repo(fj, name, spec, primary, gh_org, fj_org, gh_repo, cfg):
         body |= {"service": "github", "mirror": False, "auth_token": gh_token(),
                  "issues": True, "pull_requests": True, "releases": True,
                  "labels": True, "milestones": True, "wiki": True}
-    status, data = fj.call("POST", "/repos/migrate", body, timeout=1800)
+    # A long import's reply can be lost on the way back: on 2026-12-19 Forgejo
+    # answered gitea's (22 minutes) with 201, and the run waited on the open
+    # connection for 1.5 hours more. So wait a few minutes for the reply, and
+    # past that, watch the repo until it has content.
+    # The socket's own timeout didn't fire that time, so the wait is a thread's.
+    # (A daemon thread: one left stuck doesn't hold up the script's exit.)
+    result = {}
+    def post():
+        try:
+            result["reply"] = fj.call("POST", "/repos/migrate", body, timeout=300)
+        except RuntimeError as e:
+            result["error"] = e
+    worker = threading.Thread(target=post, daemon=True)
+    worker.start()
+    worker.join(360)
+    if "error" in result and "timed out" not in str(result["error"]):
+        raise result["error"]
+    if "reply" in result:
+        status, data = result["reply"]
+    else:
+        deadline = time.time() + 2 * 3600
+        while time.time() < deadline:
+            time.sleep(30)
+            st, repo = fj.call("GET", f"/repos/{fj_org}/{name}")
+            if st == 200 and not repo.get("empty", True):
+                return
+        raise RuntimeError("import still unfinished after 2 hours: see the repo in Forgejo") from None
     if status == 504:
         raise RuntimeError("import hit the proxy timeout; Forgejo leaves the repo stuck 'migrating'. "
                            "Delete it in Forgejo, set import = \"code\" (or import via the web UI), and re-run")
