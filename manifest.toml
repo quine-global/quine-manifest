@@ -178,15 +178,16 @@ actions = false
 # (coreos/rpm-ostree#4891). Our commits are on `main`, on upstream main (so
 # PRs to coreos/rpm-ostree can come from it); quine-linux's rpm-ostree/build.sh
 # applies those upstream lacks to the release Fedora ships.
-# GitHub's copy is a real GitHub fork (made 2026-12-19). Actions off: it
-# carries upstream's .github/workflows, which the forge would run.
+# GitHub's copy is a real GitHub fork (made 2026-12-19). Actions on for its
+# own .forgejo/workflows/build.yml (the RPM, built as the image builds it);
+# having that, the forge ignores upstream's .github/workflows.
 [repos.rpm-ostree]
 bucket = "main"
 description = "Our fork of rpm-ostree: the cached update check finds new images with layered packages"
 forked_from = "coreos/rpm-ostree"
 upstream_mirror = "mirror-coreos-rpm-ostree"
 import = "code"
-actions = false
+actions = true
 
 # Our fork of forgejo-cli (fj), with `fj auth token` (branch auth-token):
 # print fj's token, refreshing an expired OAuth one, so scripts (quine-repos.py)
