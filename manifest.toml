@@ -162,6 +162,20 @@ description = "Our fork of meli, the terminal e-mail client, with a Nix flake"
 forked_from = "meli/meli"
 actions = false
 
+# Our fork of rpm-ostree, whose cached-update check (`rpm-ostree upgrade
+# --check`, Discover) misses new images on machines with layered packages
+# (coreos/rpm-ostree#4891). Branch `quine`: our commits on the release Fedora
+# ships (v2026.3), which quine-linux's rpm-ostree/build.sh builds into the
+# image; `main`: the same on upstream main, for PRs to coreos/rpm-ostree.
+# GitHub's copy is a real GitHub fork (made 2026-12-19). Actions off: it
+# carries upstream's .github/workflows, which the forge would run.
+[repos.rpm-ostree]
+bucket = "main"
+description = "Our fork of rpm-ostree: the cached update check finds new images with layered packages"
+forked_from = "coreos/rpm-ostree"
+import = "code"
+actions = false
+
 # Our fork of forgejo-cli (fj), with `fj auth token` (branch auth-token):
 # print fj's token, refreshing an expired OAuth one, so scripts (quine-repos.py)
 # share fj's login. Upstream is on Codeberg only, so GitHub's copy is a plain
