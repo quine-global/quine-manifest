@@ -734,6 +734,12 @@ description = "Pull mirror of guacamole-server (github.com/apache/guacamole-serv
 github = false
 upstream = "https://github.com/apache/guacamole-server.git"
 
+[repos.mirror-go-gitea-gitea]
+bucket = "main"
+description = "Pull mirror of Gitea (github.com/go-gitea/gitea). Our changes are in quine-global/gitea."
+github = false
+upstream = "https://github.com/go-gitea/gitea.git"
+
 # ── added 2026-11-28 ─────────────────────────────────────────────────────────
 [repos.quorum] # charter's M1: the project-agnostic client
 bucket = "main"
@@ -885,7 +891,7 @@ bucket = "main"
 description = "Fork of Gitea."
 github = false
 forked_from = "go-gitea/gitea"
-no_upstream_mirror = "not wanted (decided 2026-12-19)"
+upstream_mirror = "mirror-go-gitea-gitea"
 actions = false
 
 # ── added 2026-12-12 ─────────────────────────────────────────────────────────
