@@ -113,6 +113,31 @@ def gh_token():
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
+def check_upstream_mirrors(repos):
+    """Every fork (forked_from) says where its upstream comes from:
+    upstream_mirror = the pull mirror it merges from, which must mirror its
+    forked_from, or no_upstream_mirror = why it has none."""
+    bad = []
+    for name, spec in repos.items():
+        src = spec.get("forked_from")
+        mirror, why = spec.get("upstream_mirror"), spec.get("no_upstream_mirror")
+        if not src:
+            if mirror or why:
+                bad.append(f"{name}: upstream_mirror / no_upstream_mirror are for forks (forked_from) only")
+            continue
+        if bool(mirror) == bool(why):
+            bad.append(f"{name}: a fork needs upstream_mirror (its pull mirror) or no_upstream_mirror (why none), not "
+                       + ("both" if mirror else "neither"))
+        elif mirror:
+            up = repos.get(mirror, {}).get("upstream")
+            want = src if "://" in src else f"https://github.com/{src}"
+            if not up:
+                bad.append(f"{name}: upstream_mirror {mirror!r} isn't a pull mirror (upstream = ...) in the manifest")
+            elif not same_url(up, want):
+                bad.append(f"{name}: upstream_mirror {mirror!r} mirrors {up}, not its forked_from {want}")
+    return bad
+
+
 def same_url(a, b):
     # https://github.com/o/r, ssh://git@github.com/o/r and git@github.com:o/r
     # are the same repo (a push mirror may use SSH, with a deploy key).
@@ -507,6 +532,9 @@ def main():
     for name, spec in repos.items():
         if spec.get("bucket") not in manifest["buckets"]:
             sys.exit(f"{name}: unknown bucket {spec.get('bucket')!r}")
+    bad = check_upstream_mirrors(repos)
+    if bad:
+        sys.exit("\n".join(bad))
     unknown = [r for r in args.repos if r not in repos]
     if unknown:
         sys.exit(f"not in manifest: {', '.join(unknown)}")

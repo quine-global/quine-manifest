@@ -62,6 +62,10 @@ mirror_token_file = "~/.config/forgejo/github-mirror-token-boneyard" # expires 2
 #             "(Forked from …)". GitHub descriptions of Forgejo-primary repos
 #             always say "(Mirror of <Forgejo URL>)" instead, or for an
 #             `upstream` mirror "(Mirror of <upstream URL>)".
+#   upstream_mirror = "<repo>"  for a fork: the pull mirror (a repo here with
+#             `upstream` = its forked_from) it merges upstream's changes from
+#   no_upstream_mirror = "<why>"  for a fork with no such mirror: why not.
+#             Every fork has one of the two; the script refuses to run otherwise.
 #   upstream = "<url>"  third-party source: Forgejo pull-mirrors it and push-mirrors on to GitHub
 #   description = "…"  the repo's description on both hosts (before the
 #             Forked from / Mirror of note). Unset: keep whatever the hosts
@@ -72,6 +76,7 @@ mirror_token_file = "~/.config/forgejo/github-mirror-token-boneyard" # expires 2
 bucket = "main"
 description = "[PREVIEW] Music player desktop app (Spotify alternative, Navidrome desktop app)"
 forked_from = "navidrome/navidrome"
+no_upstream_mirror = "not wanted (decided 2026-12-19)"
 renovate = true # its renovate.json leaves Navidrome's own go.mod to upstream merges
 import = "code" # ~3.3 GB of release assets on GitHub, left there
 
@@ -79,6 +84,7 @@ import = "code" # ~3.3 GB of release assets on GitHub, left there
 bucket = "main"
 description = "Continuing the \"Hyper\" legacy. Hyper: a terminal built on web technologies. Maintained by Quine."
 forked_from = "vercel/hyper"
+no_upstream_mirror = "upstream (vercel/hyper) is archived: nothing new to pull"
 # Forge-primary since 2026-11-13: GitHub is an SSH push mirror (a deploy key).
 renovate = true # a fork, but kept up to date here: .forgejo/dependabot.yml
 import = "code" # ~20 GB of release assets on GitHub
@@ -87,6 +93,7 @@ import = "code" # ~20 GB of release assets on GitHub
 bucket = "main"
 description = "Website and auto-update feed servers for Quintodrome and Quine Hyper"
 forked_from = "quine-global/hyper.quineglobal.com"
+no_upstream_mirror = "its upstream is our own quine-global/hyper.quineglobal.com, already on this forge"
 renovate = true # a fork, but its dependencies are its own: Dependabot covers it
 
 [repos."hyper.quineglobal.com"]
@@ -118,6 +125,7 @@ github = false
 bucket = "main"
 description = "Our fork of gitore, the read-only git web frontend behind git.quineglobal.com"
 forked_from = "https://codeberg.org/kallisti5/gitore"
+upstream_mirror = "mirror-kallisti5-gitore"
 
 # The container image the forge's ubuntu-latest jobs run in: official
 # node:24-bookworm plus a few tools, in place of catthehacker's image. Its
@@ -135,6 +143,7 @@ github = false
 bucket = "main"
 description = "Our fork of git-sync, with --exechook-path: run the exechook only when given paths change. Upstream's branches and tags, plus exechook-path (the change, on master) and main (it on v4.8.0)."
 forked_from = "kubernetes/git-sync"
+upstream_mirror = "mirror-kubernetes-git-sync"
 actions = false
 
 # Our fork of pippin (AGPL-3.0), the Linux client for macOS's
@@ -149,6 +158,7 @@ actions = false
 bucket = "main"
 description = "Our fork of pippin, the client for macOS's High Performance Screen Sharing, with a macOS port"
 forked_from = "jonesy827/pippin"
+upstream_mirror = "mirror-jonesy827-pippin"
 actions = true
 
 # Our fork of meli, the terminal e-mail client, with a Nix flake added
@@ -160,6 +170,7 @@ actions = true
 bucket = "main"
 description = "Our fork of meli, the terminal e-mail client, with a Nix flake"
 forked_from = "meli/meli"
+upstream_mirror = "mirror-meli-meli"
 actions = false
 
 # Our fork of rpm-ostree, whose cached-update check (`rpm-ostree upgrade
@@ -173,6 +184,7 @@ actions = false
 bucket = "main"
 description = "Our fork of rpm-ostree: the cached update check finds new images with layered packages"
 forked_from = "coreos/rpm-ostree"
+upstream_mirror = "mirror-coreos-rpm-ostree"
 import = "code"
 actions = false
 
@@ -184,6 +196,7 @@ actions = false
 bucket = "main"
 description = "Our fork of forgejo-cli (fj), with `fj auth token`"
 forked_from = "https://codeberg.org/forgejo-contrib/forgejo-cli"
+upstream_mirror = "mirror-forgejo-contrib-forgejo-cli"
 actions = false
 
 # Public, so other repos' workflows can load it (`uses:`); it holds the
@@ -205,21 +218,25 @@ description = "Public description of the Quine mainframe configuration using Nix
 bucket = "main"
 description = "A module to bundle your electron app into a single file that can be used for V8 snapshots."
 forked_from = "atom/electron-link"
+no_upstream_mirror = "upstream (atom/electron-link) is archived: nothing new to pull"
 
 [repos.ava]
 bucket = "main"
 description = "Node.js test runner that lets you develop with confidence 🚀"
 forked_from = "avajs/ava"
+no_upstream_mirror = "dormant: not kept in step with upstream"
 
 [repos.ava-typescript]
 bucket = "main"
 description = "Test TypeScript projects using AVA."
 forked_from = "avajs/typescript"
+no_upstream_mirror = "dormant: not kept in step with upstream"
 
 [repos.electron-drag-click]
 bucket = "main"
 description = "A native module that propagates click events to draggable areas in Electron on macOS. Forked to match electron version of hyper."
 forked_from = "gerhardberger/electron-drag-click"
+no_upstream_mirror = "forked to match Hyper's Electron version, not kept in step with upstream"
 
 [repos.ncdu]
 bucket = "main"
@@ -235,11 +252,13 @@ upstream = "https://codeberg.org/ivarch/pv.git" # pull-mirrored, then pushed to 
 bucket = "main"
 description = "Next-gen browser and mobile automation test framework for Node.js"
 forked_from = "webdriverio/webdriverio"
+no_upstream_mirror = "dormant: not kept in step with upstream"
 
 [repos.recast]
 bucket = "main"
 description = "JavaScript syntax tree transformer, nondestructive pretty-printer, and automatic source map generator"
 forked_from = "benjamn/recast"
+no_upstream_mirror = "dormant: not kept in step with upstream"
 
 [repos."quine-global.github.io"]
 bucket = "main"
@@ -278,12 +297,14 @@ description = "Where every Quine repo lives, on GitHub and the forge, and a scri
 bucket = "boneyard"
 description = "GitHub Action for creating GitHub Releases"
 forked_from = "softprops/action-gh-release"
+no_upstream_mirror = "retired (boneyard)"
 import = "code"
 
 [repos.electron-builder]
 bucket = "boneyard"
 description = "A complete solution to package and build a ready for distribution Electron app with \"auto update\" support out of the box"
 forked_from = "electron-userland/electron-builder"
+no_upstream_mirror = "retired (boneyard)"
 import = "code"
 
 # ── formerly labs (quine-global-labs, retired 2026-11-13) ───────────────────
@@ -377,6 +398,7 @@ bucket = "main"
 description = "Fork of Aurora: stage 0 of Quine Linux, built and published here"
 github = false
 forked_from = "ublue-os/aurora"
+upstream_mirror = "mirror-ublue-os-aurora"
 renovate = true # has its own .forgejo/dependabot.yml: Dependabot covers it
 
 # Pull mirrors the aurora and quine-linux builds read instead of GitHub and
@@ -521,6 +543,7 @@ bucket = "main"
 description = "Fork of KDE's plasma-desktop (via mirror-kde-plasma-desktop) with Quine Linux's changes: a quine-v<version> branch per Plasma version. quine-linux builds Kickoff (its update bar) from it; also a fix for typing decimals into the Accessibility settings' zoom factor."
 github = false
 forked_from = "https://invent.kde.org/plasma/plasma-desktop"
+upstream_mirror = "mirror-kde-plasma-desktop"
 
 # Moved here from quine-global-labs (2026-11-13), not listed until then.
 # main is upstream's latest release plus our commits (forgejo/UPSTREAM).
@@ -529,23 +552,27 @@ bucket = "main"
 description = "Our fork of Dependabot with Forgejo/Gitea support: a pull request provider for them, and a runner (forgejo/) that runs Dependabot on our forge. main is upstream's latest release plus our commits."
 github = false
 forked_from = "dependabot/dependabot-core"
+upstream_mirror = "mirror-dependabot-dependabot-core"
 
 [repos.keymaker]
 bucket = "main"
 description = "Quine Linux's fork of KeyMaker: quine-v<version> branches are upstream releases plus our commits."
 forked_from = "tobagin/keymaker"
+upstream_mirror = "mirror-keymaker"
 
 [repos.kleopatra]
 bucket = "main"
 description = "Quine Linux's fork of KDE's Kleopatra: quine-v<version> branches are KDE's releases plus our commits."
 github = false
 forked_from = "https://invent.kde.org/pim/kleopatra"
+upstream_mirror = "mirror-kde-kleopatra"
 
 [repos.libkleo]
 bucket = "main"
 description = "Quine Linux's fork of KDE's libkleo: quine-v<version> branches are KDE's releases plus our commits."
 github = false
 forked_from = "https://invent.kde.org/pim/libkleo"
+upstream_mirror = "mirror-kde-libkleo"
 
 [repos.mirror-keymaker]
 bucket = "main"
@@ -580,6 +607,131 @@ bucket = "main"
 description = "Quine Linux's fork of KDE's System Settings (systemsettings), via mirror-kde-systemsettings: a quine-v<version> branch per Plasma version, which quine-linux builds the app from (the sidebar keeps two columns)."
 github = false
 forked_from = "https://invent.kde.org/plasma/systemsettings"
+upstream_mirror = "mirror-kde-systemsettings"
+
+# Pull mirrors of our other forks' upstreams (added 2026-12-19), as above:
+# each fork merges or rebases from its mirror instead of fetching upstream
+# directly, so the builds don't depend on GitHub, KDE's or Qt's servers.
+
+[repos.mirror-coreos-rpm-ostree]
+bucket = "main"
+description = "Pull mirror of rpm-ostree (github.com/coreos/rpm-ostree). Our changes are in quine-global/rpm-ostree."
+github = false
+upstream = "https://github.com/coreos/rpm-ostree.git"
+
+[repos.mirror-rpm-software-management-dnf5]
+bucket = "main"
+description = "Pull mirror of dnf5 (github.com/rpm-software-management/dnf5). Our changes are in quine-global/dnf5."
+github = false
+upstream = "https://github.com/rpm-software-management/dnf5.git"
+
+[repos.mirror-kde-kwin]
+bucket = "main"
+description = "Pull mirror of KDE's KWin (invent.kde.org/plasma/kwin). Our changes are in quine-global/kwin."
+github = false
+upstream = "https://invent.kde.org/plasma/kwin.git"
+
+[repos.mirror-kde-konsole]
+bucket = "main"
+description = "Pull mirror of KDE's Konsole (invent.kde.org/utilities/konsole). Our changes are in quine-global/konsole."
+github = false
+upstream = "https://invent.kde.org/utilities/konsole.git"
+
+[repos.mirror-qt-qtbase]
+bucket = "main"
+description = "Pull mirror of Qt's qtbase (code.qt.io/qt/qtbase). Our changes are in quine-global/qtbase."
+github = false
+upstream = "https://code.qt.io/qt/qtbase.git"
+
+[repos.mirror-lxqt-qtermwidget]
+bucket = "main"
+description = "Pull mirror of qtermwidget (github.com/lxqt/qtermwidget). Our changes are in quine-global/qtermwidget."
+github = false
+upstream = "https://github.com/lxqt/qtermwidget.git"
+
+[repos.mirror-remmina-remmina]
+bucket = "main"
+description = "Pull mirror of Remmina (gitlab.com/Remmina/Remmina). Our changes are in quine-global/remmina."
+github = false
+upstream = "https://gitlab.com/Remmina/Remmina.git"
+
+[repos.mirror-libvnc-libvncserver]
+bucket = "main"
+description = "Pull mirror of libvncserver (github.com/LibVNC/libvncserver). Our changes are in quine-global/libvncserver."
+github = false
+upstream = "https://github.com/LibVNC/libvncserver.git"
+
+[repos.mirror-kde-falkon]
+bucket = "main"
+description = "Pull mirror of KDE's Falkon (invent.kde.org/network/falkon). Our changes are in quine-global/falkon."
+github = false
+upstream = "https://invent.kde.org/network/falkon.git"
+
+[repos."mirror-flathub-org.chromium.chromium"]
+bucket = "main"
+description = "Pull mirror of Flathub's Chromium Flatpak (github.com/flathub/org.chromium.Chromium). Our changes are in quine-global/chromium-flatpak."
+github = false
+upstream = "https://github.com/flathub/org.chromium.Chromium.git"
+
+[repos.mirror-f-koehler-ktailctl]
+bucket = "main"
+description = "Pull mirror of KTailctl (github.com/f-koehler/KTailctl). Our changes are in quine-global/ktailctl."
+github = false
+upstream = "https://github.com/f-koehler/KTailctl.git"
+
+[repos.mirror-jonesy827-pippin]
+bucket = "main"
+description = "Pull mirror of pippin (github.com/jonesy827/pippin). Our changes are in quine-global/pippin."
+github = false
+upstream = "https://github.com/jonesy827/pippin.git"
+
+[repos.mirror-meli-meli]
+bucket = "main"
+description = "Pull mirror of meli (github.com/meli/meli). Our changes are in quine-global/meli."
+github = false
+upstream = "https://github.com/meli/meli.git"
+
+[repos.mirror-forgejo-contrib-forgejo-cli]
+bucket = "main"
+description = "Pull mirror of forgejo-cli (codeberg.org/forgejo-contrib/forgejo-cli). Our changes are in quine-global/forgejo-cli."
+github = false
+upstream = "https://codeberg.org/forgejo-contrib/forgejo-cli.git"
+
+[repos.mirror-kallisti5-gitore]
+bucket = "main"
+description = "Pull mirror of gitore (codeberg.org/kallisti5/gitore). Our changes are in quine-global/rgit."
+github = false
+upstream = "https://codeberg.org/kallisti5/gitore.git"
+
+[repos.mirror-kubernetes-git-sync]
+bucket = "main"
+description = "Pull mirror of git-sync (github.com/kubernetes/git-sync). Our changes are in quine-global/git-sync."
+github = false
+upstream = "https://github.com/kubernetes/git-sync.git"
+
+[repos.mirror-dependabot-dependabot-core]
+bucket = "main"
+description = "Pull mirror of Dependabot (github.com/dependabot/dependabot-core). Our changes are in quine-global/dependabot-core."
+github = false
+upstream = "https://github.com/dependabot/dependabot-core.git"
+
+[repos.mirror-henrygd-beszel]
+bucket = "main"
+description = "Pull mirror of Beszel (github.com/henrygd/beszel). Our changes are in quine-global/beszel."
+github = false
+upstream = "https://github.com/henrygd/beszel.git"
+
+[repos.mirror-pocketbase-pocketbase]
+bucket = "main"
+description = "Pull mirror of PocketBase (github.com/pocketbase/pocketbase). Our changes are in quine-global/pocketbase."
+github = false
+upstream = "https://github.com/pocketbase/pocketbase.git"
+
+[repos.mirror-apache-guacamole-server]
+bucket = "main"
+description = "Pull mirror of guacamole-server (github.com/apache/guacamole-server). Our changes are in quine-global/guacamole-server."
+github = false
+upstream = "https://github.com/apache/guacamole-server.git"
 
 # ── added 2026-11-28 ─────────────────────────────────────────────────────────
 [repos.quorum] # charter's M1: the project-agnostic client
@@ -595,6 +747,7 @@ description = "Quine Global's landing page: Vite + TypeScript, with an Open Sour
 bucket = "main"
 description = "Our fork of Bitcoin Core, for trying out release verification on Windows (contrib/verify-binaries-rs, verify.py without wget)."
 forked_from = "bitcoin/bitcoin"
+no_upstream_mirror = "a testing ground for release verification (branches windows-trust-verifier, verify-py-windows), not kept in step with upstream"
 import = "code" # a large history; no issues or releases of ours on GitHub
 actions = false # carries upstream's CI
 
@@ -607,6 +760,7 @@ description = "Rebuilders' signed attestations and transparency logs for our pro
 bucket = "main"
 description = "Our fork of Beszel, the server monitor: open-connection counts per web server (CONNECTION_PORTS), as a chart and a table column, and readable sign-in errors. quine-v<version> branches are upstream releases plus our commits."
 forked_from = "henrygd/beszel"
+upstream_mirror = "mirror-henrygd-beszel"
 actions = false # carries upstream's CI: its tag pushes queued hundreds of jobs (2026-11-19)
 
 [repos.flatpak-repo] # quine-linux docs/DISTRIBUTION.md
@@ -618,12 +772,14 @@ description = "Publishes Quine's Flatpak repository, flatpak.quineglobal.com: im
 bucket = "main"
 description = "PocketBase, continued: a mirror of upstream (now at ganigeorgiev.com) merged with felix-schindler's OAuth sign-in for superusers, with the built admin UI committed."
 forked_from = "pocketbase/pocketbase"
+upstream_mirror = "mirror-pocketbase-pocketbase"
 actions = false # carries upstream's CI: its tag pushes queued hundreds of jobs (2026-11-19)
 
 [repos.dnf5] # private; unused since packages.quineglobal.com took basic auth
 bucket = "main"
 description = "Our fork of dnf5: an auth_method repo option (as proxy_auth_method), so a repo can ask for digest auth. quine-<version> branches are upstream releases plus that commit."
 forked_from = "rpm-software-management/dnf5"
+upstream_mirror = "mirror-rpm-software-management-dnf5"
 github = false
 actions = false # carries upstream's CI: its tag pushes queued hundreds of jobs (2026-11-19)
 
@@ -636,18 +792,21 @@ description = "Quine's additions to nixpkgs, as an overlay: only what nixpkgs la
 bucket = "main"
 description = "Our fork of Remmina: support for macOS Screen Sharing's own encodings (tools/apple-rfb-probe). quine (the default branch) follows upstream development plus our commits; quine-v<version> branches are upstream releases plus our commits."
 forked_from = "https://gitlab.com/Remmina/Remmina"
+upstream_mirror = "mirror-remmina-remmina"
 actions = true # our Flatpak CI (.forgejo/), which builds org.remmina.Remmina for flatpak.quineglobal.com
 
 [repos.guacamole-server] # guacd for the Guacamole VM (guacamole-bootc builds its image)
 bucket = "main"
 description = "Our fork of guacamole-server (guacd): built with FreeRDP 3 and ffmpeg, so RDP's H.264 decodes (KDE's KRdp). quine-v<version> branches are upstream releases plus our commits."
 forked_from = "apache/guacamole-server"
+upstream_mirror = "mirror-apache-guacamole-server"
 actions = false # carries upstream's CI; the image is built by guacamole-bootc
 
 [repos.libvncserver] # libvncclient for guacd and Remmina: macOS Screen Sharing's own encodings
 bucket = "main"
 description = "Our fork of LibVNCServer: libvncclient support for macOS Screen Sharing's own (Standard mode) encodings, used by our guacd and Remmina. quine-v<version> branches are upstream releases plus our commits; releases are <upstream tag>-q."
 forked_from = "LibVNC/libvncserver"
+upstream_mirror = "mirror-libvnc-libvncserver"
 actions = false # carries upstream's CI
 
 # Our fork of LXQt's qtermwidget, the terminal widget qterminal is built on;
@@ -658,6 +817,7 @@ bucket = "main"
 description = "Fork of LXQt's qtermwidget (the terminal widget in qterminal): bold-glyphs-on-grid keeps bold and other faces' glyphs in their cells."
 github = false
 forked_from = "lxqt/qtermwidget"
+upstream_mirror = "mirror-lxqt-qtermwidget"
 actions = false
 
 # Forks made by pushing to the forge (2026-12-09), so no GitHub copies yet.
@@ -667,6 +827,7 @@ bucket = "main"
 description = "Fork of Qt's qtbase: terminal-input-hint adds Qt::ImhTerminal (Wayland text-input's \"terminal\" purpose), so input methods leave a terminal's held keys alone."
 github = false
 forked_from = "https://code.qt.io/qt/qtbase"
+upstream_mirror = "mirror-qt-qtbase"
 actions = false
 
 [repos.konsole]
@@ -674,6 +835,7 @@ bucket = "main"
 description = "Fork of KDE's Konsole: terminal-input-hint sets Qt::ImhTerminal (our qtbase fork's), so holding a key repeats it instead of opening the alternate-characters popup."
 github = false
 forked_from = "https://invent.kde.org/utilities/konsole"
+upstream_mirror = "mirror-kde-konsole"
 actions = false
 
 [repos.kwin]
@@ -681,6 +843,7 @@ bucket = "main"
 description = "Fork of KDE's KWin: activation-resync-on-unlock re-validates the active window after the lock screen, so popups like the clock's close on the next click. (quine-linux's KWin is Fedora's, patched: see its kwin/.)"
 github = false
 forked_from = "https://invent.kde.org/plasma/kwin"
+upstream_mirror = "mirror-kde-kwin"
 actions = false
 
 # Philip's own projects and forks, moved to the forge by pushing (2026-12-09).
@@ -705,6 +868,7 @@ bucket = "main"
 description = "Fork of Flathub's Chromium package: guard-cold-start-launch-race."
 github = false
 forked_from = "flathub/org.chromium.Chromium"
+upstream_mirror = "mirror-flathub-org.chromium.chromium"
 actions = false
 
 [repos.obs-studio]
@@ -712,6 +876,7 @@ bucket = "main"
 description = "Fork of OBS Studio: fix/camera-portal-rapid-reconnect-crash."
 github = false
 forked_from = "obsproject/obs-studio"
+no_upstream_mirror = "one fix branch (fix/camera-portal-rapid-reconnect-crash), not kept in step with upstream or built here"
 actions = false
 
 [repos.gitea]
@@ -719,6 +884,7 @@ bucket = "main"
 description = "Fork of Gitea."
 github = false
 forked_from = "go-gitea/gitea"
+no_upstream_mirror = "not wanted (decided 2026-12-19)"
 actions = false
 
 # ── added 2026-12-12 ─────────────────────────────────────────────────────────
@@ -726,6 +892,7 @@ actions = false
 bucket = "main"
 description = "Quine Linux's fork of Falkon: master is upstream's plus our commits; its CI builds the org.kde.falkon Flatpak for flatpak.quineglobal.com."
 forked_from = "https://invent.kde.org/network/falkon"
+upstream_mirror = "mirror-kde-falkon"
 private = false
 actions = true # the Flatpak CI
 
@@ -733,6 +900,7 @@ actions = true # the Flatpak CI
 bucket = "main"
 description = "Our fork of KTailctl, a KDE GUI for Tailscale: text labels beside its sidebar icons."
 forked_from = "f-koehler/KTailctl"
+upstream_mirror = "mirror-f-koehler-ktailctl"
 github = false # forge-only, as it was made
 private = false
 actions = false # carries upstream's CI (.github/workflows), which calls GitHub-only reusable workflows
