@@ -23,11 +23,15 @@ OK = (200, 201, 202, 204)
 
 # ── Forgejo ──────────────────────────────────────────────────────────────────
 class Forgejo:
-    def __init__(self, url, token):
+    def __init__(self, url, token, refresh=None):
         self.api = url.rstrip("/") + "/api/v1"
         self.token = token
+        # fj's OAuth tokens last an hour, and a run with big imports outlasts
+        # that (2026-12-19: three repos failed on "token is expired"): with
+        # `refresh`, a 401 gets a fresh token and the call is made once more.
+        self.refresh = refresh
 
-    def call(self, method, path, body=None, timeout=60):
+    def call(self, method, path, body=None, timeout=60, _retried=False):
         req = urllib.request.Request(
             self.api + path, method=method,
             data=None if body is None else json.dumps(body).encode(),
@@ -44,6 +48,11 @@ class Forgejo:
                 if attempt == 3 or method != "GET":  # don't retry writes: they may have landed
                     raise RuntimeError(f"Forgejo {method} {path}: {e}") from None
                 time.sleep(5 * (attempt + 1))
+        if status == 401 and self.refresh and not _retried:
+            fresh = self.refresh()
+            if fresh and fresh != self.token:
+                self.token = fresh
+                return self.call(method, path, body, timeout, _retried=True)
         try:
             data = json.loads(raw) if raw else None
         except ValueError:
@@ -539,11 +548,14 @@ def main():
     if unknown:
         sys.exit(f"not in manifest: {', '.join(unknown)}")
 
-    token = os.environ.get("FORGEJO_TOKEN") or read_token("~/.config/forgejo/token") \
-        or fj_token(manifest["forgejo_url"])
+    token = os.environ.get("FORGEJO_TOKEN") or read_token("~/.config/forgejo/token")
+    refresh = None
+    if not token:  # fj's: it expires, so it's refreshed when it does
+        token = fj_token(manifest["forgejo_url"])
+        refresh = lambda: fj_token(manifest["forgejo_url"])
     if not token:
         sys.exit("no Forgejo token ($FORGEJO_TOKEN, ~/.config/forgejo/token or `fj auth token`)")
-    fj = Forgejo(manifest["forgejo_url"], token)
+    fj = Forgejo(manifest["forgejo_url"], token, refresh)
     world = World(manifest, fj)
 
     # Every repo in a bucket org must be in the manifest; refuse to touch anything otherwise.
