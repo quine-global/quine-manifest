@@ -791,6 +791,11 @@ private = false # public: OSS; push-created repos start private
 github = false
 actions = false # carries upstream's CI: its tag pushes queued hundreds of jobs (2026-11-19)
 
+[repos.action-nix-format] # each repo with .nix files runs it, from .forgejo/workflows/nix-format.yml
+bucket = "main"
+github = false # workflows use it from the forge
+description = "A Forgejo action that checks .nix files are formatted as alejandra does it, with alejandra pinned here for every repo."
+
 [repos.nix-overlay] # petersweb-infra's nixos/flake.nix takes it from GitHub
 bucket = "main"
 description = "Quine's additions to nixpkgs, as an overlay: only what nixpkgs lacks, each written so it could go upstream."
