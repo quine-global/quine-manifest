@@ -782,11 +782,12 @@ forked_from = "pocketbase/pocketbase"
 upstream_mirror = "mirror-pocketbase-pocketbase"
 actions = false # carries upstream's CI: its tag pushes queued hundreds of jobs (2026-11-19)
 
-[repos.dnf5] # private; unused since packages.quineglobal.com took basic auth
+[repos.dnf5] # unused since packages.quineglobal.com took basic auth
 bucket = "main"
 description = "Our fork of dnf5: an auth_method repo option (as proxy_auth_method), so a repo can ask for digest auth. quine-<version> branches are upstream releases plus that commit."
 forked_from = "rpm-software-management/dnf5"
 upstream_mirror = "mirror-rpm-software-management-dnf5"
+private = false # public: OSS; push-created repos start private
 github = false
 actions = false # carries upstream's CI: its tag pushes queued hundreds of jobs (2026-11-19)
 
@@ -825,6 +826,7 @@ description = "Fork of LXQt's qtermwidget (the terminal widget in qterminal): bo
 github = false
 forked_from = "lxqt/qtermwidget"
 upstream_mirror = "mirror-lxqt-qtermwidget"
+private = false # public: OSS; push-created repos start private
 actions = false
 
 # Forks made by pushing to the forge (2026-12-09), so no GitHub copies yet.
@@ -835,6 +837,7 @@ description = "Fork of Qt's qtbase: terminal-input-hint adds Qt::ImhTerminal (Wa
 github = false
 forked_from = "https://code.qt.io/qt/qtbase"
 upstream_mirror = "mirror-qt-qtbase"
+private = false # public: OSS; push-created repos start private
 actions = false
 
 [repos.konsole]
@@ -843,6 +846,7 @@ description = "Fork of KDE's Konsole: terminal-input-hint sets Qt::ImhTerminal (
 github = false
 forked_from = "https://invent.kde.org/utilities/konsole"
 upstream_mirror = "mirror-kde-konsole"
+private = false # public: OSS; push-created repos start private
 actions = false
 
 [repos.kwin]
@@ -851,6 +855,7 @@ description = "Fork of KDE's KWin: activation-resync-on-unlock re-validates the 
 github = false
 forked_from = "https://invent.kde.org/plasma/kwin"
 upstream_mirror = "mirror-kde-kwin"
+private = false # public: OSS; push-created repos start private
 actions = false
 
 # Philip's own projects and forks, moved to the forge by pushing (2026-12-09).
@@ -876,6 +881,7 @@ description = "Fork of Flathub's Chromium package: guard-cold-start-launch-race.
 github = false
 forked_from = "flathub/org.chromium.Chromium"
 upstream_mirror = "mirror-flathub-org.chromium.chromium"
+private = false # public: OSS; push-created repos start private
 actions = false
 
 [repos.obs-studio]
@@ -892,6 +898,7 @@ description = "Fork of Gitea."
 github = false
 forked_from = "go-gitea/gitea"
 upstream_mirror = "mirror-go-gitea-gitea"
+private = false # public: OSS; push-created repos start private
 actions = false
 
 # ── added 2026-12-12 ─────────────────────────────────────────────────────────
