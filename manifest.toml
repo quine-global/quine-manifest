@@ -851,9 +851,10 @@ actions = false
 
 # Our fork of KDE's KWin, which quine-linux's image is built from
 # (forks/build.sh): a quine-v<version> branch per KDE release, its tag plus our
-# commits. Actions on for its own .forgejo/workflows/build.yml on those branches
-# (the RPM, built as the image builds it); KDE's CI is GitLab's, which the
-# forge ignores.
+# commits. The default branch, quine, holds its README and rebase.yml, which
+# makes the branch for each new KDE release daily. Actions on for that and for
+# build.yml on the version branches (the RPM, built as the image builds it);
+# KDE's CI is GitLab's, which the forge ignores.
 [repos.kwin]
 bucket = "main"
 description = "Quine Linux's fork of KDE's KWin: quine-v<version> branches are KDE's releases plus our commits (menus you can drag through, popups that close after unlocking, no screenshot crash without a GPU)."
