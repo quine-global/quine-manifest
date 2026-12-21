@@ -849,14 +849,19 @@ upstream_mirror = "mirror-kde-konsole"
 private = false # public: OSS; push-created repos start private
 actions = false
 
+# Our fork of KDE's KWin, which quine-linux's image is built from
+# (forks/build.sh): a quine-v<version> branch per KDE release, its tag plus our
+# commits. Actions on for its own .forgejo/workflows/build.yml on those branches
+# (the RPM, built as the image builds it); KDE's CI is GitLab's, which the
+# forge ignores.
 [repos.kwin]
 bucket = "main"
-description = "Fork of KDE's KWin: activation-resync-on-unlock re-validates the active window after the lock screen, so popups like the clock's close on the next click. (quine-linux's KWin is Fedora's, patched: see its kwin/.)"
+description = "Quine Linux's fork of KDE's KWin: quine-v<version> branches are KDE's releases plus our commits (menus you can drag through, popups that close after unlocking, no screenshot crash without a GPU)."
 github = false
 forked_from = "https://invent.kde.org/plasma/kwin"
 upstream_mirror = "mirror-kde-kwin"
 private = false # public: OSS; push-created repos start private
-actions = false
+actions = true
 
 # Philip's own projects and forks, moved to the forge by pushing (2026-12-09).
 # Their GitHub copies stay under philip-peterson, outside the bucket orgs.
