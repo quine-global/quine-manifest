@@ -319,7 +319,7 @@ description = "Call someone by their Quine username: a Tauri desktop app on Jits
 
 [repos.quine-linux]
 bucket = "main"
-description = "Quine Linux: a bootc image built on our Aurora build (Universal Blue)"
+description = "A general-purpose desktop OS for everyday computers, older Intel Macs included. A bootc image built on Aurora (Universal Blue), with updates you can undo."
 
 [repos.quine-os]
 bucket = "main"
