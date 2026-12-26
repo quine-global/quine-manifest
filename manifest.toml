@@ -72,6 +72,11 @@ mirror_token_file = "~/.config/forgejo/github-mirror-token-boneyard" # expires 2
 #             have, copying one side's to an empty other.
 
 # ── main ─────────────────────────────────────────────────────────────────────
+[repos.ard-relay-vnc]
+bucket = "main"
+description = "ARD (Apple Remote Desktop) protocol relay for VNC servers — clipboard sync for Apple Screen Sharing on Linux"
+github = false
+
 [repos.quintodrome]
 bucket = "main"
 description = "[PREVIEW] Music player desktop app (Spotify alternative, Navidrome desktop app)"
