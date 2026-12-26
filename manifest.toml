@@ -424,6 +424,13 @@ description = "Read-only pull mirror of github.com/rcaloras/bash-preexec. Aurora
 github = false
 upstream = "https://github.com/rcaloras/bash-preexec.git"
 
+[repos.mirror-renegadelink-iShareScreen]
+bucket = "main"
+description = "Read-only pull mirror of github.com/renegadelink/iShareScreen. ard-relay-vnc's NSPasteboard clipboard parser comes from here (AGPL-3.0)."
+github = false
+upstream = "https://github.com/renegadelink/iShareScreen.git"
+actions = false
+
 [repos.mirror-w4-rgit]
 bucket = "main"
 description = "Read-only pull mirror of github.com/w4/rgit. quine-global/rgit merges from here."
